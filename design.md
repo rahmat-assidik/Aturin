@@ -1,6 +1,6 @@
 # Aturin Design System
 
-Dokumen ini menjadi acuan visual dan interaksi untuk antarmuka Aturin. Fondasi Tailwind CSS dan komponen dasar shadcn/ui telah dipasang, tetapi tampilan dashboard produk belum mengimplementasikan spesifikasi ini; gunakan dokumen ini sebagai sumber keputusan saat membangunnya.
+Dokumen ini menjadi acuan visual dan interaksi untuk antarmuka Aturin. Login Neon Auth dan kerangka overview menggunakan komponen shadcn/ui. Fitur proyek, tugas, dan tim belum tersambung ke API; antarmukanya harus menyatakan keadaan tersebut dengan jujur, bukan menampilkan data contoh seolah-olah nyata.
 
 ## 1. Arah desain
 
@@ -10,21 +10,23 @@ Aturin harus terasa seperti ruang kerja yang rapi dan dapat dipercaya: pengguna 
 
 ### Referensi visual
 
-Gambar referensi menggunakan pola dashboard aplikasi kerja: navigasi vertikal di kiri, toolbar di atas, area utama berisi informasi terstruktur, batas tipis, serta panel data yang terang. Aturin mengadaptasi pola tersebut untuk manajemen proyek, bukan menyalin logo, teks, tata letak spesifik, atau identitas Neon.
+Referensi adalah konsol Neon. Aturin mengadopsi kerangka global header, sidebar, panel rincian, tipografi Inter, dan kontrol ringkasnya. Permukaan konten tetap putih dengan navigasi abu-abu netral; aksen hijau Aturin dipakai untuk tindakan utama.
 
 ### Prinsip
 
 1. **Fokus pada pekerjaan:** proyek dan tugas menjadi konten utama; dekorasi tidak bersaing dengan data.
 2. **Hierarki jelas:** judul halaman, tindakan utama, status, dan metadata mudah dipindai.
-3. **Warna punya arti:** hijau menandai tindakan utama dan keberhasilan; warna status lain hanya digunakan untuk status terkait.
+3. **Warna punya arti:** hijau-teal menandai tindakan utama dan keberhasilan; warna status lain hanya digunakan untuk status terkait.
 4. **Konsisten:** gunakan token dan komponen bersama daripada nilai warna, jarak, atau radius ad hoc.
 5. **Aksesibel:** seluruh fitur dapat digunakan dengan keyboard; status tidak dibedakan oleh warna saja.
+6. **Terasa seperti perangkat kerja:** utamakan navigasi, tabel, metadata, dan empty state yang ringkas. Hindari hero promosi, gradien dekoratif, metrik/aktivitas rekaan, ilustrasi dashboard palsu, dan tombol AI yang tidak memiliki fungsi produk.
 
 ## 2. Identitas visual
 
-- **Karakter:** profesional, tenang, ringan, dan kolaboratif.
-- **Aksen merek:** hijau-teal, terinspirasi dari kesan produktif pada referensi, dengan warna dan identitas Aturin sendiri.
-- **Permukaan:** putih dan abu-abu sangat muda; pemisah berupa garis tipis, bukan bayangan berat.
+- **Karakter:** profesional, langsung, dan berorientasi kerja.
+- **Wordmark:** simbol A geometris bergaris hijau dan nama ATURIN tebal; gunakan konsisten di header dashboard dan login.
+- **Aksen merek:** hijau-teal Aturin dipakai seperlunya untuk aksi utama dan status autentikasi.
+- **Permukaan:** putih untuk konten, abu-abu netral untuk navigasi; gunakan batas tipis dan hindari bayangan berat.
 - **Tipografi:** Inter sebagai pilihan utama; gunakan system sans-serif sebagai fallback.
 - **Ikon:** ikon garis sederhana dengan gaya yang konsisten, disarankan Lucide. Ikon dekoratif tidak menggantikan label teks untuk tindakan penting.
 
@@ -36,30 +38,29 @@ Gunakan warna melalui token semantik shadcn/ui. Nilai di bawah ditulis sebagai H
 
 | Token semantik | HEX | Pemakaian |
 | --- | --- | --- |
-| `background` | `#F5F7F5` | Latar belakang seluruh aplikasi. |
-| `foreground` | `#17231F` | Teks utama dan ikon utama. |
-| `card` | `#FFFFFF` | Kartu, dialog, menu, dan permukaan konten. |
-| `card-foreground` | `#17231F` | Teks di dalam permukaan kartu. |
-| `popover` | `#FFFFFF` | Menu, popover, dan dropdown. |
-| `popover-foreground` | `#17231F` | Teks pada menu/popover. |
-| `primary` | `#0B6B4D` | Tombol primer, tautan penting, dan aksi utama. |
-| `primary-foreground` | `#FFFFFF` | Label pada permukaan primer. |
-| `primary-hover` | `#08563F` | Hover tombol primer. |
-| `secondary` | `#E9EFEB` | Tombol sekunder dan permukaan kontrol netral. |
-| `secondary-foreground` | `#26352D` | Teks pada kontrol sekunder. |
-| `muted` | `#F0F3F1` | Latar metadata, baris nonaktif, dan permukaan muted. |
-| `muted-foreground` | `#59645D` | Teks pendamping, deskripsi, dan metadata. |
-| `accent` | `#E4F2EB` | Hover item navigasi dan sorotan halus. |
-| `accent-foreground` | `#14583F` | Teks/ikon pada aksen. |
-| `border` | `#D8E0DB` | Batas kartu, tabel, kontrol, dan pemisah. |
-| `input` | `#D0D9D3` | Batas kolom input. |
-| `ring` | `#16825F` | Fokus keyboard dan indikator fokus. |
-| `destructive` | `#B42318` | Hapus, pembatalan berisiko, dan kesalahan. |
-| `destructive-foreground` | `#FFFFFF` | Teks pada tombol destructive. |
-| `sidebar` | `#EEF2EF` | Latar navigasi samping. |
-| `sidebar-foreground` | `#26352D` | Teks navigasi samping. |
-| `sidebar-active` | `#DCE8E0` | Latar item navigasi terpilih. |
-| `sidebar-border` | `#D8E0DB` | Batas pemisah sidebar. |
+| `background` | `#FFFFFF` | Latar utama konten. |
+| `foreground` | `#1F1F1F` | Teks dan ikon utama. |
+| `card` | `#FFFFFF` | Kartu, dialog, dan permukaan konten. |
+| `card-foreground` | `#1F1F1F` | Teks pada kartu. |
+| `popover` | `#FFFFFF` | Menu dan dropdown. |
+| `popover-foreground` | `#1F1F1F` | Teks pada menu. |
+| `primary` | `#0B6B4D` | Aksi utama dan link penting. |
+| `primary-foreground` | `#FFFFFF` | Teks pada aksi primer. |
+| `primary-hover` | `#08563F` | Hover aksi primer. |
+| `secondary` | `#F0F0F0` | Latar tombol netral. |
+| `secondary-foreground` | `#333333` | Teks pada kontrol netral. |
+| `muted` | `#F3F3F3` | Latar metadata dan hover lembut. |
+| `muted-foreground` | `#555555` | Deskripsi dan metadata. |
+| `accent` | `#E8F3ED` | Aksen lembut di area konten. |
+| `accent-foreground` | `#14583F` | Teks/ikon beraksen. |
+| `border` | `#D8D8D8` | Batas kartu, tabel, dan pemisah. |
+| `input` | `#C9C9C9` | Batas kontrol input. |
+| `ring` | `#16825F` | Fokus keyboard. |
+| `destructive` | `#B42318` | Hapus dan kesalahan. |
+| `sidebar` | `#F1F1F1` | Latar navigasi dan toolbar atas. |
+| `sidebar-foreground` | `#4A4A4A` | Teks navigasi. |
+| `sidebar-active` | `#DDDDDD` | Item navigasi aktif. |
+| `sidebar-border` | `#D8D8D8` | Batas sidebar. |
 
 ### Warna status
 
@@ -77,8 +78,8 @@ Status “Perlu perhatian” dan “Terlambat / gagal” adalah penanda tambahan
 
 ### Kontras dan penggunaan warna
 
-- Kombinasi teks `#17231F` pada putih memiliki rasio kontras sekitar **16.20:1**.
-- Teks `#59645D` pada putih sekitar **6.17:1**.
+- Kombinasi teks `#1F1F1F` pada putih memiliki rasio kontras sekitar **16.5:1**.
+- Teks `#555555` pada putih sekitar **7.5:1**.
 - Tombol primer `#0B6B4D` dengan teks putih sekitar **6.51:1**.
 - Pasangan warna badge pada tabel di atas memiliki rasio kontras minimal sekitar **5.45:1**.
 - Target teks normal adalah WCAG AA, minimal **4.5:1**. Teks besar minimal **3:1**.
@@ -87,16 +88,21 @@ Status “Perlu perhatian” dan “Terlambat / gagal” adalah penanda tambahan
 
 ## 4. Tipografi
 
-Gunakan keluarga font yang sudah tersedia pada aplikasi: `Inter, ui-sans-serif, system-ui, sans-serif`.
+Gunakan `intervariable, sans-serif` untuk antarmuka dan `CommitMono, monospace` untuk kode, ID teknis, dan data yang memerlukan lebar karakter tetap. Inter memakai font variable lokal dengan bobot 100–900; jangan mengandalkan font sistem sebagai pengganti utamanya.
 
-| Peran | Ukuran | Bobot | Contoh |
-| --- | --- | --- | --- |
-| Judul halaman | 28–32 px | 650–700 | Overview, nama proyek. |
-| Judul bagian | 18–20 px | 600 | Proyek terbaru, Tugas mendatang. |
-| Judul kartu | 15–16 px | 600 | Nama proyek atau widget. |
-| Isi | 14 px | 400 | Deskripsi, baris tabel, formulir. |
-| Metadata | 12–13 px | 400–500 | Pemilik, tanggal, jumlah tugas. |
-| Label kontrol | 13–14 px | 500–600 | Label input dan tombol. |
+| Token | Ukuran / bobot | Pemakaian |
+| --- | --- | --- |
+| Isi | 13 px / 400 | Deskripsi, baris tabel, formulir. |
+| Aksi | 13 px / 600 | Teks tombol. |
+| Tautan | 13 px / 500 | Tautan interaktif. |
+| Skala | 10, 12, 14, 16, 18, 20, 24, 28, 36, 58 px | Ukuran teks untuk metadata sampai display. |
+| Bobot | 400, 500, 600, 700 | Regular, medium, semibold, bold. |
+
+Teks dasar menggunakan `font-family: intervariable, sans-serif`, 13 px, bobot 400, dan optical sizing otomatis. Utility shadcn/Tailwind `text-sm` menggunakan ukuran aksi 13 px; tombol memakai bobot 600. `CommitMono` hanya untuk konten monospace, bukan teks antarmuka biasa.
+
+Pada halaman login, judul utama menggunakan 28 px/600 dengan line-height 36 px dan tracking normal. Deskripsi, label, tombol, pemisah, dan footer menggunakan ukuran 13 px dengan line-height 20 px; label dan tombol berbobot 600, teks deskripsi berbobot 400.
+
+Heading workspace mengikuti kepadatan konsol: judul halaman 24 px/600/32 px dengan tracking `-0.02em`; judul bagian 16 px/500/24 px. Header tabel 13 px/600/16 px dan isi tabel 13 px/400/18 px. Navigasi sidebar memakai lebar 220 px, item 28 px, teks 13 px/400, padding horizontal 14 px, dan radius 3 px; item aktif memakai latar abu-abu netral. Pencarian global berukuran 250 × 28 px dengan teks 14 px/400.
 
 Pedoman:
 
@@ -118,33 +124,35 @@ Gunakan sistem jarak berbasis kelipatan 4 px, dengan 8 px sebagai unit umum.
 | `space-6` | 24 px | Jarak antarbagian dalam halaman. |
 | `space-8` | 32 px | Jarak antarblok utama. |
 
-- Tinggi kontrol standar: **40 px**; kontrol ringkas: **32 px**; kontrol besar: **44 px**.
-- Radius input dan tombol: **8 px**.
-- Radius kartu dan dialog: **10–12 px**.
-- Radius badge: pill atau **999 px**.
-- Kartu umumnya memakai border 1 px dan tanpa bayangan. Gunakan bayangan ringan hanya untuk dialog, menu mengambang, atau elemen yang benar-benar terangkat.
-- Garis pembatas harus tetap lembut tetapi terlihat pada permukaan putih.
+- Tinggi kontrol standar: **32 px**; kontrol ringkas dan pencarian: **28 px**; kontrol besar: **36 px**.
+- Input standar setinggi **32 px**, padding horizontal **12 px**, line-height **12 px**.
+- Tombol standar setinggi **32 px**, tombol ringkas **28 px**, padding horizontal **8 px**.
+- Radius kontrol, tabel, kartu, dan menu: **3 px**.
+- Panel dan tabel memakai border 1 px dan tanpa bayangan. Gunakan bayangan ringan hanya untuk menu mengambang atau dialog.
+- Garis pembatas harus lembut tetapi tetap terlihat pada permukaan putih.
 
 ## 6. Kerangka aplikasi
 
 ### Desktop
 
-- **Sidebar kiri:** lebar sekitar **224 px**, tinggi penuh, permukaan `sidebar`.
-- **Toolbar atas:** tinggi sekitar **56–64 px**, memuat pencarian, bantuan/notifikasi bila tersedia, dan menu akun.
-- **Area utama:** padding **24–32 px**, mengisi sisa lebar.
-- **Lebar konten:** dapat melebar untuk tabel; formulir dan detail berorientasi baca sebaiknya dibatasi sekitar **1200 px**.
-- Sidebar dapat diciutkan menjadi rail ikon jika kebutuhan ruang mendukungnya; status item tetap dapat diakses melalui tooltip dan nama aksesibel.
+- **Toolbar atas:** tinggi **56 px**, memenuhi lebar viewport, berlatar `sidebar` tanpa border bawah. Berisi wordmark, pencarian global bergaya command bar dengan shortcut keycaps, dan chip akun yang membuka menu; pencarian dapat difokuskan dengan `Ctrl K` / `⌘ K`.
+- **Sidebar kiri:** lebar **220 px**, dimulai tepat di bawah toolbar, tinggi sisa viewport, berlatar `sidebar` tanpa garis tepi; kontras permukaan membedakannya dari konten. Memuat identitas ruang kerja, pintasan ke proyek, navigasi, dan kontrol ciutkan.
+- **Area konten:** judul halaman dan breadcrumb di atas; tabel/panel utama di tengah; panel metadata selebar **260–300 px** di kanan pada layar lebar.
+- **Panel utama:** konten di kanan sidebar dibingkai border tipis dengan radius kecil; jangan tambahkan border tepi pada toolbar atau sidebar.
+- **Permukaan:** hindari pembungkus kartu bertingkat. Bagian konten menggunakan border dan heading yang sederhana seperti konsol administrasi.
+- Sidebar shadcn/ui berubah menjadi drawer di layar kecil. Tombol pemicu tetap memiliki nama aksesibel.
 
-### Navigasi yang direncanakan
+### Navigasi
 
-1. Overview
-2. Tugas saya
-3. Proyek
-4. Kalender
-5. Tim
-6. Pengaturan
+Navigasi disusun per area kerja agar terasa seperti mini ERP yang berfokus pada manajemen proyek:
 
-Bagian navigasi lanjutan seperti analitik atau integrasi hanya ditambahkan ketika fiturnya tersedia. Jangan menampilkan tautan placeholder yang terlihat aktif tetapi tidak berfungsi.
+- **Ruang kerja:** Ringkasan.
+- **Manajemen proyek:** Proyek, Tugas saya, Kalender, Papan Kanban.
+- **Kolaborasi:** Tim, Dokumen, Aktivitas.
+- **Analisis:** Laporan.
+- **Administrasi:** Pengaturan.
+
+Menu Kalender, Papan Kanban, Dokumen, Aktivitas, Laporan, dan Pengaturan adalah area pengembangan lanjutan, bukan klaim bahwa fitur tersebut telah tersedia. Setiap menu tetap membuka konten yang sesuai; area yang belum siap menampilkan status dan deskripsi yang jelas, bukan data contoh. Hindari modul ERP generik seperti inventaris atau akuntansi selama belum menjadi bagian ruang lingkup produk Aturin.
 
 ### Responsif
 
@@ -155,29 +163,35 @@ Bagian navigasi lanjutan seperti analitik atau integrasi hanya ditambahkan ketik
 | `< 768 px` | Sidebar menjadi drawer; toolbar lebih ringkas; konten satu kolom; aksi utama tetap terlihat. |
 | `< 480 px` | Form dan kartu memakai lebar penuh; tombol penting mudah disentuh; tabel beralih ke daftar/kartu jika tidak dapat dibaca dengan scroll yang wajar. |
 
-Target area sentuh minimum adalah **44 × 44 px** untuk kontrol utama pada layar sentuh. Hindari memaksa seluruh tabel lebar masuk ke layar ponsel; tampilkan ringkasan berbentuk kartu atau sediakan scroll horizontal yang jelas.
+Target area sentuh minimum adalah **44 × 44 px**; pada perangkat sentuh, kontrol diberi tinggi minimum 44 px walaupun versi desktop memakai dimensi ringkas konsol. Hindari memaksa seluruh tabel lebar masuk ke layar ponsel; tampilkan ringkasan berbentuk kartu atau sediakan scroll horizontal yang jelas.
 
 ## 7. Spesifikasi halaman
 
-### Overview
+### Login
 
-Susunan konten:
+- Pada desktop, gunakan layout dua kolom: panel identitas Aturin dengan ilustrasi abstrak di kiri dan formulir login terpusat di kanan. Ilustrasi hanya dekoratif dan tidak menampilkan metrik atau data proyek contoh.
+- Pada layar kecil, sembunyikan panel identitas dan tampilkan header putih ringkas dengan wordmark Aturin di atas formulir.
+- Pertahankan tipografi Inter, hierarki ukuran dan bobot, label, ukuran input/tombol, serta palet putih dan hijau yang sudah ditetapkan.
+- Tampilkan login Google, pemisah, lalu input email dan kata sandi dengan label terlihat.
+- Tombol Google memakai gaya sekunder/outline; tombol **Masuk** memakai gaya primary hijau.
+- Sediakan state pemeriksaan sesi, submit, error, serta konfigurasi Neon Auth yang belum tersedia.
+- Jangan menampilkan tautan daftar akun atau pemulihan kata sandi sampai alur tersebut benar-benar dibuat.
 
-1. Breadcrumb atau konteks ruang kerja, judul “Overview”, dan tombol primer **Buat proyek**.
-2. Ringkasan angka: proyek aktif, tugas saya yang terbuka, tugas selesai, tenggat mendatang.
-3. Daftar proyek terbaru dengan nama, progres, pemilik, dan tanggal pembaruan.
-4. Daftar tugas mendatang/terlambat yang dapat ditindaklanjuti.
-5. Aktivitas terbaru hanya jika sumber data aktivitas sudah tersedia.
+### Ringkasan ruang kerja
 
-Gunakan satu tombol primer dominan per area judul. Statistik tidak boleh menyiratkan angka palsu ketika belum ada data.
+- Toolbar dan sidebar mengikuti kerangka konsol pada bagian 6.
+- Header konten memakai judul **Ringkasan** lalu breadcrumb **Aturin / Ruang kerja**, mengikuti urutan visual konsol.
+- Tabel utama memakai kolom nama area, keterangan, dan status. Jika API belum tersedia, gunakan status **Belum tersedia**; jangan membuat nama proyek, angka progres, anggota, atau aktivitas contoh.
+- Panel rincian akun/ruang kerja hanya tampil di Ringkasan. Aksi **Kelola proyek** di atasnya membuka halaman Proyek; jangan menampilkan panel ini pada halaman lain.
+- Panel rincian memuat akun yang sedang masuk dan status sesi autentikasi. Jangan menyimpulkan koneksi database atau provider OAuth aktif hanya dari sesi pengguna.
+- Area navigasi yang belum diimplementasikan menampilkan empty state informatif, bukan tombol aksi palsu.
 
 ### Daftar proyek
 
 - Judul dan deskripsi singkat halaman.
-- Tombol **Buat proyek**.
-- Pencarian dan filter status/ruang kerja.
-- Tabel atau daftar dengan nama proyek, ringkasan progres, tugas selesai/total, pemilik, pembaruan terakhir, dan menu tindakan.
-- Proyek kosong menampilkan empty state dengan tindakan membuat proyek.
+- Pencarian/filter hanya ditampilkan jika mengubah daftar data yang nyata.
+- Tabel atau daftar menggunakan nama proyek, status, progres, pemilik, dan waktu pembaruan setelah endpoint tersedia.
+- Sebelum endpoint tersedia, tampilkan empty state **Data proyek belum tersedia** tanpa angka ringkasan atau tindakan simpan yang belum bekerja.
 
 ### Detail proyek
 
@@ -187,12 +201,11 @@ Gunakan satu tombol primer dominan per area judul. Statistik tidak boleh menyira
 - Tampilan tugas awal dapat berupa tabel/list. Kanban menjadi opsi lanjutan, bukan prasyarat MVP.
 - Filter dan pengurutan tetap terlihat serta tidak menghapus konteks proyek.
 
-### Tugas saya
+### Tugas saya dan tim
 
-- Daftar tugas milik pengguna dengan filter status, proyek, dan rentang tenggat.
-- Setiap baris memperlihatkan judul, proyek, status, tenggat, dan tindakan yang dapat dilakukan.
-- Tugas terlambat ditandai melalui label dan tanggal, bukan hanya warna.
-- Perubahan status memberi umpan balik sukses atau kesalahan yang eksplisit.
+- Setelah endpoint tersedia, tampilkan daftar tugas dengan judul, proyek, status, tenggat, dan tindakan yang diizinkan.
+- Tugas terlambat ditandai dengan label dan tanggal, bukan warna saja.
+- Sebelum tersedia, jelaskan bahwa data tugas/anggota belum tersedia; jangan menampilkan placeholder berpenampilan seperti record sungguhan.
 
 ### Dialog pembuatan proyek/tugas
 
@@ -228,6 +241,7 @@ Gunakan ikon Lucide React bila ikon diperlukan. Beri `aria-label` pada tombol ik
 - Sekunder: tindakan pendamping seperti **Filter** atau **Undang anggota**.
 - Outline/ghost: tindakan ringan di toolbar dan menu.
 - Destructive: hapus atau tindakan yang berisiko; konfirmasi dengan `AlertDialog`.
+- Jangan render tombol bergaya aktif untuk navigasi atau aksi yang belum diimplementasikan.
 
 ### Data
 
@@ -265,8 +279,8 @@ Saat pekerjaan implementasi UI dimulai:
 3. Pisahkan komponen layout, navigasi, data proyek, dan formulir berdasarkan tanggung jawab.
 4. Hindari menambahkan komponen shadcn/ui yang tidak digunakan; tambahkan sesuai halaman/fitur yang benar-benar dibuat.
 5. Periksa kontras, keyboard navigation, fokus, dan tampilan sempit saat review.
-6. Gunakan data contoh hanya pada mock/story atau pengembangan; jangan tampilkan data dummy seolah-olah data akun nyata.
+6. Data contoh hanya boleh dipakai pada mock/story yang ditandai jelas; jangan tampilkan data dummy seolah-olah data akun nyata.
 
 ## 12. Batas ruang lingkup desain
 
-Dokumen ini mendefinisikan bahasa visual dan pola pengalaman untuk MVP Aturin. Dokumen ini **tidak** menetapkan logo final, ilustrasi merek, dark theme, respons animasi kompleks, atau implementasi fitur yang belum ada. Jika kebutuhan pengguna berubah, revisi token dan pola bersama-sama agar sistem tetap konsisten.
+Dokumen ini mendefinisikan bahasa visual dan pola pengalaman untuk MVP Aturin. Dokumen ini **tidak** menetapkan logo final, dark theme, animasi kompleks, atau implementasi fitur backend yang belum ada. Jika kebutuhan pengguna berubah, revisi token dan pola bersama-sama agar sistem tetap konsisten.

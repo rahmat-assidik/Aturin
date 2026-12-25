@@ -2,7 +2,7 @@
 
 **Aturin** adalah rancangan aplikasi manajemen proyek untuk membantu tim merencanakan pekerjaan, membagi tanggung jawab, dan memantau progres dalam satu tempat. Proyek ini dikembangkan sebagai proyek pembelajaran mahasiswa informatika dengan perhatian pada kebutuhan pengguna, kualitas perangkat lunak, keamanan, dan proses pengembangan yang terukur.
 
-> **Status proyek: fondasi awal.** Struktur React, API Express, Netlify Function, dan skema PostgreSQL sudah disiapkan. Fitur manajemen proyek, autentikasi, dan operasi CRUD belum diimplementasikan.
+> **Status proyek: fondasi awal.** Struktur React, API Express, Netlify Function, dan skema PostgreSQL sudah disiapkan. Halaman login email/kata sandi dan Google menggunakan Neon Auth; fitur manajemen proyek dan operasi CRUD belum diimplementasikan.
 
 ## Daftar isi
 
@@ -248,7 +248,7 @@ cp -n .env.example .env
 npm run dev
 ```
 
-`cp -n` tidak menimpa `.env` yang sudah ada. Jika `.env` baru dibuat dari template, isi `DATABASE_URL` melalui Neon CLI atau dashboard sebelum menjalankan operasi database. `npm run dev` menjalankan Vite dan server Express lokal bersamaan. Frontend tersedia di `http://localhost:5173`, API di `http://localhost:3001`, dan pemeriksaan awal API di `/api/health`. Rute API dan skema sudah disiapkan; fitur produk serta autentikasi belum tersedia.
+`cp -n` tidak menimpa `.env` yang sudah ada. Isi `DATABASE_URL` melalui Neon CLI atau dashboard sebelum menjalankan operasi database. Untuk login lokal, atur `VITE_NEON_AUTH_URL` ke URL Neon Auth cabang yang sesuai; jika tidak diatur, Vite memakai `NEON_AUTH_BASE_URL` yang tersedia secara lokal. Hanya URL Auth yang diteruskan ke frontend, bukan connection string database. `npm run dev` menjalankan Vite dan server Express lokal bersamaan. Frontend tersedia di `http://localhost:5173`, API di `http://localhost:3001`, dan pemeriksaan awal API di `/api/health`. Autentikasi tersedia; fitur produk dan operasi CRUD belum diimplementasikan.
 
 Untuk menguji fungsi Netlify secara lokal, gunakan `npm run dev:netlify`. Perintah migrasi database memerlukan `DATABASE_URL` yang valid:
 
@@ -270,12 +270,14 @@ npm run build
 
 1. Buat database PostgreSQL di Neon dan ambil connection string pooled dari dashboard Neon.
 2. Hubungkan repositori ini ke Netlify.
-3. Atur environment variable `DATABASE_URL` di pengaturan site Netlify. Jangan commit `.env` atau kredensial database.
+3. Atur environment variable `DATABASE_URL` dan `VITE_NEON_AUTH_URL` di pengaturan site Netlify. `VITE_NEON_AUTH_URL` adalah URL publik Neon Auth untuk cabang yang digunakan; jangan commit `.env` atau kredensial database.
 4. Konfigurasi build: command `npm run build --workspace @aturin/web`, publish directory `apps/web/dist`. Pengaturan yang sama sudah dicantumkan di `netlify.toml`.
 5. Siapkan database dan jalankan migrasi yang sudah ditinjau sebelum fitur aplikasi mengandalkan skema tersebut.
 6. Deploy; Netlify menyajikan frontend dan meneruskan `/api/*` ke Express Netlify Function.
 
 Netlify menggunakan serverless function untuk API pada rancangan ini, bukan server Express yang berjalan terus-menerus. Sesuaikan region function dengan lokasi database untuk mengurangi latensi bila pengaturan region tersedia pada paket Netlify yang digunakan. Lihat panduan resmi [Express di Netlify](https://docs.netlify.com/build/frameworks/framework-setup-guides/express/) dan [Neon Serverless Driver](https://neon.com/docs/serverless/serverless-driver).
+
+Login Google memerlukan provider Google yang aktif pada cabang Neon Auth. Untuk penggunaan produksi, konfigurasikan kredensial OAuth Google milik aplikasi dan daftarkan origin deployment sebagai trusted domain di Neon; jangan mengandalkan shared credentials development.
 
 ## Kontribusi
 

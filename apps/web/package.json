@@ -9,6 +9,8 @@
   },
   "dependencies": {
     "@fontsource-variable/inter": "^6.0.0",
+    "@fontsource/commit-mono": "^6.0.0",
+    "@neon/auth": "^0.9.0",
     "class-variance-authority": "^0.7.1",
     "cmdk": "^1.1.1",
     "cn": "^0.5.2",
