@@ -131,7 +131,7 @@ Pertimbangkan batasan unik untuk email pengguna dan pasangan ruang kerja-penggun
 
 Stack awal Aturin ditetapkan agar aplikasi dapat dikembangkan lokal dan dideploy sebagai satu proyek Netlify:
 
-- **Frontend:** React, TypeScript, dan Vite.
+- **Frontend:** React, TypeScript, Vite, Tailwind CSS v4, dan shadcn/ui (Radix).
 - **Backend:** Express dan TypeScript. Untuk deployment Netlify, Express dijalankan di dalam Netlify Function menggunakan `serverless-http`; Netlify tidak menjalankan proses Express persisten untuk konfigurasi ini.
 - **Database:** PostgreSQL terkelola di **Neon**, diakses dengan driver HTTP Neon dan Drizzle ORM. PostgreSQL dipilih karena relasi pengguna-ruang kerja-proyek-tugas cocok dengan kebutuhan integritas data. Neon menyediakan koneksi yang sesuai untuk lingkungan serverless.
 - **Migrasi:** Drizzle Kit menghasilkan dan menjalankan migrasi dari skema TypeScript.

@@ -1,6 +1,6 @@
 # Aturin Design System
 
-Dokumen ini menjadi acuan visual dan interaksi untuk antarmuka Aturin. Implementasi UI belum mengikuti spesifikasi ini; gunakan dokumen ini sebagai sumber keputusan saat membangun komponen React berikutnya.
+Dokumen ini menjadi acuan visual dan interaksi untuk antarmuka Aturin. Fondasi Tailwind CSS dan komponen dasar shadcn/ui telah dipasang, tetapi tampilan dashboard produk belum mengimplementasikan spesifikasi ini; gunakan dokumen ini sebagai sumber keputusan saat membangunnya.
 
 ## 1. Arah desain
 
