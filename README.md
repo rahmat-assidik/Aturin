@@ -13,6 +13,7 @@
 - [Aturan bisnis](#aturan-bisnis)
 - [Model data konseptual](#model-data-konseptual)
 - [Rancangan teknis](#rancangan-teknis)
+- [Sistem desain antarmuka](design.md)
 - [Struktur folder](#struktur-folder)
 - [Kebutuhan nonfungsional](#kebutuhan-nonfungsional)
 - [Rencana pengujian dan kriteria penerimaan](#rencana-pengujian-dan-kriteria-penerimaan)
